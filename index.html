@@ -26,6 +26,13 @@ a{color:var(--ac)}
 .bar button.x{width:100%;max-width:728px;padding:15px;border:0;border-radius:12px;background:#25a244;color:#fff;font-size:16px;font-weight:700}
 input{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;width:100%;max-width:300px}
 .tl{margin-top:10px;font-size:13px;color:var(--mu)}.setup{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:8px}
+.ed{background:none;border:0;color:var(--mu);font-size:14px;text-decoration:underline;padding:10px 0 0}
+dialog{border:0;border-radius:18px;padding:18px;width:min(520px,94vw);background:var(--card);color:var(--tx)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;margin-top:10px;font-size:13px;color:var(--mu)}
+textarea,.f{width:100%;max-width:none;margin-top:4px}
+.btns{display:flex;gap:10px;margin-top:16px}.btns button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:16px}
+.btns .go{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 </style>
 </head>
 <body>
@@ -36,22 +43,32 @@ input{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(
 </header>
 <main id="list"></main>
 <div class="bar"><div id="st" class="sub"></div></div>
+<dialog id="dlg"><h2 style="margin:0" id="dt">Edit</h2>
+<label>Price quoted<input class="f" id="e_price" maxlength="80"></label>
+<label>Location<input class="f" id="e_loc" maxlength="120"></label>
+<label>Contact number<input class="f" id="e_phone" type="tel" maxlength="30"></label>
+<label>Highlights / package details<textarea class="f" id="e_hi" rows="5" maxlength="800"></textarea></label>
+<div class="sub" id="e_st"></div>
+<div class="btns"><button id="e_cancel">Cancel</button><button class="go" id="e_save">Save for everyone</button></div></dialog>
 <script>
 /* ===== EDIT HERE: one block per property. Add photos by putting files in /images and listing them. ===== */
 const PROPS=[
-{id:"viridian",name:"Viridian Woods",price:"₹1,56,825 total with food and bedding",loc:"Dehradun",phone:"9997691616",hi:"Villa - 5BHK\nFood included NV, BBQ 1 night",link:"https://www.instagram.com/viridianhospitality?cnvx=MWFza25wNnF4azhtZA==",photos:["5c043342f033e760c1ce48a3922d60db.jpg"]},
-{id:"wanderlust",name:"Wanderlust Stays",price:"₹72k for 2 nights",loc:"Dehradun - Sahastradhara Road",phone:"099581 78438",hi:"Airbnb\nTalk needed",link:"https://share.google/bQo0bdgIIYILdd8wh",photos:["dc51234e1a0b718560b6435dc251fe93.jpg","8091c082817170d2207e38780df25a1a.jpg"]},
-{id:"navisha",name:"Navisha Villa",price:"₹61.5k / 2 nights",loc:"Dehradun, near the zoo",phone:"073031 21255",hi:"Airbnb\nTalk needed",link:"https://share.google/iaberWNRYMYt6v5my",photos:["340540c481e04ce539a2eb1e43a2041d.jpg"]},
-{id:"riversong",name:"River Song Resort",price:"₹81k / 2 nights",loc:"Dehradun / Sahastradhara",phone:"092583 33330",hi:"Airbnb\nTalk needed",link:"https://share.google/xfXAHoBDK8GUFPJCW",photos:["9dc262323e225df1530317b5b9366d4a.jpg"]},
-{id:"saraiville",name:"Saraiville Riverside Stay",price:"₹85k / 2 nights",loc:"Chauki, Dehradun",phone:"099970 10163",hi:"Airbnb\nTo talk",link:"https://www.instagram.com/thesaraiville?fqnt=bzlmZTc0eTkzcDQz",photos:["f1623157203ac4d89395956f6faaaed9.jpg"]},
-{id:"rio",name:"Rio Resort",price:"To be quoted",loc:"Robbers Cave, Dehradun",phone:"098101 25957",hi:"To talk",link:"https://share.google/0qsuAuwwKHjpeK81w",photos:["764240bc826e7198e3d4cdd10f64202b.jpg"]}
+{id:"viridian",name:"Viridian Woods",price:"₹1,56,825 total with food and bedding",loc:"Dehradun",phone:"9997691616",hi:"Villa - 5BHK\nFood included NV, BBQ 1 night",link:"https://www.instagram.com/viridianhospitality?cnvx=MWFza25wNnF4azhtZA==",photos:["images/5c043342f033e760c1ce48a3922d60db.jpg"]},
+{id:"wanderlust",name:"Wanderlust Stays",price:"₹72k for 2 nights",loc:"Dehradun - Sahastradhara Road",phone:"099581 78438",hi:"Airbnb\nTalk needed",link:"https://share.google/bQo0bdgIIYILdd8wh",photos:["images/dc51234e1a0b718560b6435dc251fe93.jpg","images/8091c082817170d2207e38780df25a1a.jpg"]},
+{id:"navisha",name:"Navisha Villa",price:"₹61.5k / 2 nights",loc:"Dehradun, near the zoo",phone:"073031 21255",hi:"Airbnb\nTalk needed",link:"https://share.google/iaberWNRYMYt6v5my",photos:["images/340540c481e04ce539a2eb1e43a2041d.jpg"]},
+{id:"riversong",name:"River Song Resort",price:"₹81k / 2 nights",loc:"Dehradun / Sahastradhara",phone:"092583 33330",hi:"Airbnb\nTalk needed",link:"https://share.google/xfXAHoBDK8GUFPJCW",photos:["images/9dc262323e225df1530317b5b9366d4a.jpg"]},
+{id:"saraiville",name:"Saraiville Riverside Stay",price:"₹85k / 2 nights",loc:"Chauki, Dehradun",phone:"099970 10163",hi:"Airbnb\nTo talk",link:"https://www.instagram.com/thesaraiville?fqnt=bzlmZTc0eTkzcDQz",photos:["images/f1623157203ac4d89395956f6faaaed9.jpg"]},
+{id:"rio",name:"Rio Resort",price:"To be quoted",loc:"Robbers Cave, Dehradun",phone:"098101 25957",hi:"To talk",link:"https://share.google/0qsuAuwwKHjpeK81w",photos:["images/764240bc826e7198e3d4cdd10f64202b.jpg"]}
 ];
 /* ===== end of editable section ===== */
-const FIREBASE_URL="https://getaway-58072-default-rtdb.firebaseio.com/"; /* paste your Firebase Realtime Database URL between the quotes, e.g. https://my-getaway-default-rtdb.firebaseio.com */
+const FIREBASE_URL=""; /* paste your Firebase Realtime Database URL between the quotes, e.g. https://my-getaway-default-rtdb.firebaseio.com */
 const DB=FIREBASE_URL.replace(/\/+$/,"");
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let mine={},voters={};
+let mine={},voters={},edits={};
+try{edits=JSON.parse(localStorage.getItem("edits")||"{}")}catch(e){}
+let editing=null;
+const cur=id=>Object.assign({},PROPS.find(p=>p.id===id),edits[id]||{});
 try{mine=JSON.parse(localStorage.getItem("picks")||"{}");$("nm").value=localStorage.getItem("nm")||""}catch(e){}
 const me=()=>$("nm").value.trim();
 const key=n=>n.replace(/[.$#\[\]\/]/g,"_").slice(0,30);
@@ -60,7 +77,7 @@ function status(t){$("st").textContent=t}
 function render(){
   const all=Object.assign({},voters);
   if(!DB&&me())all[key(me())]={name:me(),picks:mine};
-  const list=[...PROPS].sort((a,b)=>sc(b.id)-sc(a.id));
+  const list=PROPS.map(p=>cur(p.id)).sort((a,b)=>sc(b.id)-sc(a.id));
   $("list").innerHTML=(DB?"":'<div class="card"><div class="body"><b>Shared voting isn’t set up yet.</b><div class="sub">Votes only show on this phone until the organiser adds the shared database address in index.html.</div></div></div>')
   +list.map(p=>{
     const m=mine[p.id],b=(k,t)=>'<button data-id="'+p.id+'" data-v="'+k+'" class="'+(m===k?"on":"")+'">'+t+'</button>';
@@ -73,13 +90,14 @@ function render(){
     +'<div class="row"><span class="lbl">Contact</span><br><a href="tel:'+esc(p.phone.replace(/[^\d+]/g,""))+'">'+esc(p.phone)+'</a></div>'
     +(/^https:\/\//.test(p.link)?'<div class="row"><a href="'+esc(p.link)+'" target="_blank" rel="noopener">View listing / page ↗</a></div>':'')
     +'<div class="vote">'+b("love","❤️ Love")+b("ok","👍 OK")+b("no","👎 Pass")+'</div>'
-    +'<div class="tl"><b>❤️ '+l.length+' · 👍 '+o.length+' · 👎 '+n.length+'</b>'+(l.length?'<br>Love: '+l.join(", "):'')+(o.length?'<br>OK: '+o.join(", "):'')+(n.length?'<br>Pass: '+n.join(", "):'')+'</div></div></div>';
+    +'<div class="tl"><b>❤️ '+l.length+' · 👍 '+o.length+' · 👎 '+n.length+'</b>'+(l.length?'<br>Love: '+l.join(", "):'')+(o.length?'<br>OK: '+o.join(", "):'')+(n.length?'<br>Pass: '+n.join(", "):'')+'</div><button class="ed" data-edit="'+p.id+'">✏️ Edit price / details</button></div></div>';
   }).join("");
 }
+const dlg=$("dlg");
 async function pull(){
   if(!DB)return;
-  try{const r=await fetch(DB+"/voters.json");if(!r.ok)throw 0;
-    voters=(await r.json())||{};status("Live · "+Object.keys(voters).length+" people have voted");render()}
+  try{if(dlg.open)return;const r=await fetch(DB+".json");if(!r.ok)throw 0;
+    const d=(await r.json())||{};voters=d.voters||{};edits=d.edits||{};status("Live · "+Object.keys(voters).length+" people have voted");render()}
   catch(e){status("Can’t reach the shared counts right now. Your taps are saved on this phone.")}
 }
 async function push(){
@@ -91,11 +109,22 @@ async function push(){
   }catch(e){status("Couldn’t save to the shared list. Try again in a moment.")}
 }
 $("list").addEventListener("click",e=>{
+  const ed=e.target.closest("button[data-edit]");
+  if(ed){const p=cur(ed.dataset.edit);editing=p.id;$("dt").textContent="Edit "+p.name;
+    $("e_price").value=p.price||"";$("e_loc").value=p.loc||"";$("e_phone").value=p.phone||"";$("e_hi").value=p.hi||"";$("e_st").textContent="";dlg.showModal();return}
   const b=e.target.closest("button[data-v]");if(!b)return;
   if(mine[b.dataset.id]===b.dataset.v)delete mine[b.dataset.id];else mine[b.dataset.id]=b.dataset.v;
   try{localStorage.setItem("picks",JSON.stringify(mine))}catch(x){}
   render();push();
 });
+$("e_cancel").onclick=()=>dlg.close();
+$("e_save").onclick=async()=>{
+  const d={price:$("e_price").value.trim(),loc:$("e_loc").value.trim(),phone:$("e_phone").value.trim(),hi:$("e_hi").value.trim()};
+  edits[editing]=d;try{localStorage.setItem("edits",JSON.stringify(edits))}catch(x){}
+  if(DB){try{const w=await fetch(DB+"/edits/"+editing+".json",{method:"PUT",body:JSON.stringify(d)});if(!w.ok)throw 0}
+    catch(x){$("e_st").textContent="Couldn’t save for everyone. Try again.";return}}
+  dlg.close();render();if(DB)pull();
+};
 $("nm").addEventListener("change",()=>{try{localStorage.setItem("nm",me())}catch(e){}if(Object.keys(mine).length)push()});
 render();pull();setInterval(pull,15000);
 </script>
