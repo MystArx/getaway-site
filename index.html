@@ -53,15 +53,15 @@ textarea,.f{width:100%;max-width:none;margin-top:4px}
 <script>
 /* ===== EDIT HERE: one block per property. Add photos by putting files in /images and listing them. ===== */
 const PROPS=[
-{id:"viridian",name:"Viridian Woods",price:"₹1,56,825 total with food and bedding",loc:"Dehradun",phone:"9997691616",hi:"Villa - 5BHK\nFood included NV, BBQ 1 night",link:"https://www.instagram.com/viridianhospitality?cnvx=MWFza25wNnF4azhtZA==",photos:["images/5c043342f033e760c1ce48a3922d60db.jpg"]},
-{id:"wanderlust",name:"Wanderlust Stays",price:"₹72k for 2 nights",loc:"Dehradun - Sahastradhara Road",phone:"099581 78438",hi:"Airbnb\nTalk needed",link:"https://share.google/bQo0bdgIIYILdd8wh",photos:["images/dc51234e1a0b718560b6435dc251fe93.jpg","images/8091c082817170d2207e38780df25a1a.jpg"]},
-{id:"navisha",name:"Navisha Villa",price:"₹61.5k / 2 nights",loc:"Dehradun, near the zoo",phone:"073031 21255",hi:"Airbnb\nTalk needed",link:"https://share.google/iaberWNRYMYt6v5my",photos:["images/340540c481e04ce539a2eb1e43a2041d.jpg"]},
-{id:"riversong",name:"River Song Resort",price:"₹81k / 2 nights",loc:"Dehradun / Sahastradhara",phone:"092583 33330",hi:"Airbnb\nTalk needed",link:"https://share.google/xfXAHoBDK8GUFPJCW",photos:["images/9dc262323e225df1530317b5b9366d4a.jpg"]},
-{id:"saraiville",name:"Saraiville Riverside Stay",price:"₹85k / 2 nights",loc:"Chauki, Dehradun",phone:"099970 10163",hi:"Airbnb\nTo talk",link:"https://www.instagram.com/thesaraiville?fqnt=bzlmZTc0eTkzcDQz",photos:["images/f1623157203ac4d89395956f6faaaed9.jpg"]},
-{id:"rio",name:"Rio Resort",price:"To be quoted",loc:"Robbers Cave, Dehradun",phone:"098101 25957",hi:"To talk",link:"https://share.google/0qsuAuwwKHjpeK81w",photos:["images/764240bc826e7198e3d4cdd10f64202b.jpg"]}
+{id:"viridian",name:"Viridian Woods",price:"₹1,56,825 total with food and bedding",loc:"Dehradun",phone:"9997691616",hi:"Villa - 5BHK\nFood included NV, BBQ 1 night",link:"https://www.instagram.com/viridianhospitality?cnvx=MWFza25wNnF4azhtZA==",photos:["5c043342f033e760c1ce48a3922d60db.jpg"]},
+{id:"wanderlust",name:"Wanderlust Stays",price:"₹72k for 2 nights",loc:"Dehradun - Sahastradhara Road",phone:"099581 78438",hi:"Airbnb\nTalk needed",link:"https://share.google/bQo0bdgIIYILdd8wh",photos:["dc51234e1a0b718560b6435dc251fe93.jpg","8091c082817170d2207e38780df25a1a.jpg"]},
+{id:"navisha",name:"Navisha Villa",price:"₹61.5k / 2 nights",loc:"Dehradun, near the zoo",phone:"073031 21255",hi:"Airbnb\nTalk needed",link:"https://share.google/iaberWNRYMYt6v5my",photos:["340540c481e04ce539a2eb1e43a2041d.jpg"]},
+{id:"riversong",name:"River Song Resort",price:"₹81k / 2 nights",loc:"Dehradun / Sahastradhara",phone:"092583 33330",hi:"Airbnb\nTalk needed",link:"https://share.google/xfXAHoBDK8GUFPJCW",photos:["9dc262323e225df1530317b5b9366d4a.jpg"]},
+{id:"saraiville",name:"Saraiville Riverside Stay",price:"₹85k / 2 nights",loc:"Chauki, Dehradun",phone:"099970 10163",hi:"Airbnb\nTo talk",link:"https://www.instagram.com/thesaraiville?fqnt=bzlmZTc0eTkzcDQz",photos:["f1623157203ac4d89395956f6faaaed9.jpg"]},
+{id:"rio",name:"Rio Resort",price:"To be quoted",loc:"Robbers Cave, Dehradun",phone:"098101 25957",hi:"To talk",link:"https://share.google/0qsuAuwwKHjpeK81w",photos:["764240bc826e7198e3d4cdd10f64202b.jpg"]}
 ];
 /* ===== end of editable section ===== */
-const FIREBASE_URL=""; /* paste your Firebase Realtime Database URL between the quotes, e.g. https://my-getaway-default-rtdb.firebaseio.com */
+const FIREBASE_URL="https://getaway-58072-default-rtdb.firebaseio.com/"; /* paste your Firebase Realtime Database URL between the quotes, e.g. https://my-getaway-default-rtdb.firebaseio.com */
 const DB=FIREBASE_URL.replace(/\/+$/,"");
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
