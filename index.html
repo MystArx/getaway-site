@@ -96,7 +96,7 @@ function render(){
 const dlg=$("dlg");
 async function pull(){
   if(!DB)return;
-  try{if(dlg.open)return;const r=await fetch(DB+".json");if(!r.ok)throw 0;
+  try{if(dlg.open)return;const r=await fetch(DB+"/.json");if(!r.ok)throw 0;
     const d=(await r.json())||{};voters=d.voters||{};edits=d.edits||{};status("Live · "+Object.keys(voters).length+" people have voted");render()}
   catch(e){status("Can’t reach the shared counts right now. Your taps are saved on this phone.")}
 }
