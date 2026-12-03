@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Getaway Picker</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2622;--mu:#7a7168;--ac:#d9622b;--bd:#e8e0d4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1917;--card:#262321;--tx:#f1ece4;--mu:#a39a8f;--bd:#3a3531}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:760px;margin:auto;padding:16px}
+h1{margin:0;font-size:24px}.sub{color:var(--mu);font-size:14px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:14px 0;overflow:hidden}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:2px;background:var(--bd)}
+.ph img{height:230px;min-width:100%;object-fit:cover;scroll-snap-align:start}
+.nophoto{height:80px;display:flex;align-items:center;justify-content:center;color:var(--mu);background:var(--bd);font-size:14px}
+.body{padding:14px}.top{display:flex;justify-content:space-between;gap:10px}
+.name{font-size:19px;font-weight:700}.price{font-weight:700;color:var(--ac);text-align:right}
+.row{margin-top:8px;font-size:15px}.lbl{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+a{color:var(--ac)}
+.vote{display:flex;gap:8px;margin-top:14px}
+.vote button{flex:1;padding:12px 4px;border-radius:12px;border:2px solid var(--bd);background:transparent;color:var(--tx);font-size:15px}
+.vote button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:700}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);text-align:center}
+.bar button.x{width:100%;max-width:728px;padding:15px;border:0;border-radius:12px;background:#25a244;color:#fff;font-size:16px;font-weight:700}
+input{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;width:100%;max-width:300px}
+.tl{margin-top:10px;font-size:13px;color:var(--mu)}.setup{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏡 Family Getaway Picker</h1>
+  <div class="sub">Look through the places and tap ❤️ Love / 👍 OK / 👎 Pass. Everyone’s picks are counted live below each place.</div>
+  <div style="margin-top:10px"><input id="nm" placeholder="Your name" maxlength="30"></div>
+</header>
+<main id="list"></main>
+<div class="bar"><div id="st" class="sub"></div></div>
+<script>
+/* ===== EDIT HERE: one block per property. Add photos by putting files in /images and listing them. ===== */
+const PROPS=[
+{id:"viridian",name:"Viridian Woods",price:"₹1,56,825 total with food and bedding",loc:"Dehradun",phone:"9997691616",hi:"Villa - 5BHK\nFood included NV, BBQ 1 night",link:"https://www.instagram.com/viridianhospitality?cnvx=MWFza25wNnF4azhtZA==",photos:["images/5c043342f033e760c1ce48a3922d60db.jpg"]},
+{id:"wanderlust",name:"Wanderlust Stays",price:"₹72k for 2 nights",loc:"Dehradun - Sahastradhara Road",phone:"099581 78438",hi:"Airbnb\nTalk needed",link:"https://share.google/bQo0bdgIIYILdd8wh",photos:["images/dc51234e1a0b718560b6435dc251fe93.jpg","images/8091c082817170d2207e38780df25a1a.jpg"]},
+{id:"navisha",name:"Navisha Villa",price:"₹61.5k / 2 nights",loc:"Dehradun, near the zoo",phone:"073031 21255",hi:"Airbnb\nTalk needed",link:"https://share.google/iaberWNRYMYt6v5my",photos:["images/340540c481e04ce539a2eb1e43a2041d.jpg"]},
+{id:"riversong",name:"River Song Resort",price:"₹81k / 2 nights",loc:"Dehradun / Sahastradhara",phone:"092583 33330",hi:"Airbnb\nTalk needed",link:"https://share.google/xfXAHoBDK8GUFPJCW",photos:["images/9dc262323e225df1530317b5b9366d4a.jpg"]},
+{id:"saraiville",name:"Saraiville Riverside Stay",price:"₹85k / 2 nights",loc:"Chauki, Dehradun",phone:"099970 10163",hi:"Airbnb\nTo talk",link:"https://www.instagram.com/thesaraiville?fqnt=bzlmZTc0eTkzcDQz",photos:["images/f1623157203ac4d89395956f6faaaed9.jpg"]},
+{id:"rio",name:"Rio Resort",price:"To be quoted",loc:"Robbers Cave, Dehradun",phone:"098101 25957",hi:"To talk",link:"https://share.google/0qsuAuwwKHjpeK81w",photos:["images/764240bc826e7198e3d4cdd10f64202b.jpg"]}
+];
+/* ===== end of editable section ===== */
+const FIREBASE_URL=""; /* paste your Firebase Realtime Database URL between the quotes, e.g. https://my-getaway-default-rtdb.firebaseio.com */
+const DB=FIREBASE_URL.replace(/\/+$/,"");
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mine={},voters={};
+try{mine=JSON.parse(localStorage.getItem("picks")||"{}");$("nm").value=localStorage.getItem("nm")||""}catch(e){}
+const me=()=>$("nm").value.trim();
+const key=n=>n.replace(/[.$#\[\]\/]/g,"_").slice(0,30);
+const sc=id=>Object.values(voters).reduce((a,v)=>a+({love:2,ok:1,no:-1}[(v.picks||{})[id]]||0),0);
+function status(t){$("st").textContent=t}
+function render(){
+  const all=Object.assign({},voters);
+  if(!DB&&me())all[key(me())]={name:me(),picks:mine};
+  const list=[...PROPS].sort((a,b)=>sc(b.id)-sc(a.id));
+  $("list").innerHTML=(DB?"":'<div class="card"><div class="body"><b>Shared voting isn’t set up yet.</b><div class="sub">Votes only show on this phone until the organiser adds the shared database address in index.html.</div></div></div>')
+  +list.map(p=>{
+    const m=mine[p.id],b=(k,t)=>'<button data-id="'+p.id+'" data-v="'+k+'" class="'+(m===k?"on":"")+'">'+t+'</button>';
+    const w=k=>Object.values(all).filter(v=>(v.picks||{})[p.id]===k).map(v=>esc(v.name||"Someone"));
+    const l=w("love"),o=w("ok"),n=w("no");
+    return '<div class="card">'+(p.photos.length?'<div class="ph">'+p.photos.map(u=>'<img loading="lazy" src="'+esc(u)+'" alt="">').join("")+'</div>':'<div class="nophoto">No photos yet</div>')
+    +'<div class="body"><div class="top"><div class="name">'+esc(p.name)+'</div><div class="price">'+esc(p.price)+'</div></div>'
+    +'<div class="row"><span class="lbl">Location</span><br>'+esc(p.loc)+'</div>'
+    +'<div class="row"><span class="lbl">Highlights / package</span><br>'+esc(p.hi).replace(/\n/g,"<br>")+'</div>'
+    +'<div class="row"><span class="lbl">Contact</span><br><a href="tel:'+esc(p.phone.replace(/[^\d+]/g,""))+'">'+esc(p.phone)+'</a></div>'
+    +(/^https:\/\//.test(p.link)?'<div class="row"><a href="'+esc(p.link)+'" target="_blank" rel="noopener">View listing / page ↗</a></div>':'')
+    +'<div class="vote">'+b("love","❤️ Love")+b("ok","👍 OK")+b("no","👎 Pass")+'</div>'
+    +'<div class="tl"><b>❤️ '+l.length+' · 👍 '+o.length+' · 👎 '+n.length+'</b>'+(l.length?'<br>Love: '+l.join(", "):'')+(o.length?'<br>OK: '+o.join(", "):'')+(n.length?'<br>Pass: '+n.join(", "):'')+'</div></div></div>';
+  }).join("");
+}
+async function pull(){
+  if(!DB)return;
+  try{const r=await fetch(DB+"/voters.json");if(!r.ok)throw 0;
+    voters=(await r.json())||{};status("Live · "+Object.keys(voters).length+" people have voted");render()}
+  catch(e){status("Can’t reach the shared counts right now. Your taps are saved on this phone.")}
+}
+async function push(){
+  const n=me();if(!n){status("Type your name at the top so your vote is counted.");return}
+  if(!DB){render();return}
+  try{
+    const w=await fetch(DB+"/voters/"+encodeURIComponent(key(n))+".json",{method:"PUT",body:JSON.stringify({name:n,picks:mine})});
+    if(!w.ok)throw 0;await pull();status("Saved ✓ · "+Object.keys(voters).length+" people have voted")
+  }catch(e){status("Couldn’t save to the shared list. Try again in a moment.")}
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-v]");if(!b)return;
+  if(mine[b.dataset.id]===b.dataset.v)delete mine[b.dataset.id];else mine[b.dataset.id]=b.dataset.v;
+  try{localStorage.setItem("picks",JSON.stringify(mine))}catch(x){}
+  render();push();
+});
+$("nm").addEventListener("change",()=>{try{localStorage.setItem("nm",me())}catch(e){}if(Object.keys(mine).length)push()});
+render();pull();setInterval(pull,15000);
+</script>
+</body>
+</html>
